@@ -1,0 +1,2185 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ultimate Bus Simulator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bf826b9f0f113043===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004CE1',
+        'light-on-primary': '#F2F2FF',
+        'light-primary-container': '#809BFF',
+        'light-on-primary-container': '#001C60',
+        'light-secondary': '#954400',
+        'light-on-secondary': '#FFF0E9',
+        'light-secondary-container': '#FFC5A4',
+        'light-on-secondary-container': '#763500',
+        'light-tertiary': '#00694D',
+        'light-on-tertiary': '#C7FFE4',
+        'light-tertiary-container': '#60FCC6',
+        'light-on-tertiary-container': '#005E44',
+        'light-error': '#B41340',
+        'light-on-error': '#FFEFEF',
+        'light-error-container': '#F74B6D',
+        'light-on-error-container': '#510017',
+        'light-surface': '#F8F5FF',
+        'light-surface-container-low': '#F2EFFF',
+        'light-surface-container': '#E8E6FF',
+        'light-surface-container-high': '#E1E0FF',
+        'light-on-surface': '#2A2B51',
+        'light-on-surface-variant': '#575881',
+        'light-outline': '#72739E',
+        'light-outline-variant': '#A9A9D7',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'dark-primary': '#94AAFF',
+        'dark-on-primary': '#00257A',
+        'dark-primary-container': '#809BFF',
+        'dark-on-primary-container': '#001C60',
+        'dark-secondary': '#FF7B04',
+        'dark-on-secondary': '#3D1800',
+        'dark-secondary-container': '#994700',
+        'dark-on-secondary-container': '#FFF6F2',
+        'dark-tertiary': '#BCFFE1',
+        'dark-on-tertiary': '#00674C',
+        'dark-tertiary-container': '#60FCC6',
+        'dark-on-tertiary-container': '#005E44',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#A70138',
+        'dark-on-error-container': '#FFB2B9',
+        'dark-surface': '#08092F',
+        'dark-surface-container-low': '#0D0D38',
+        'dark-surface-container': '#121342',
+        'dark-surface-container-high': '#18194B',
+        'dark-on-surface': '#E4E3FF',
+        'dark-on-surface-variant': '#A7A7D5',
+        'dark-outline': '#71729D',
+        'dark-outline-variant': '#43446C',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;700&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+    .touch-btn {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
+    }
+    .touch-btn.active-press {
+      transform: scale(0.92);
+      filter: brightness(1.2);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(13, 13, 56, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 170, 255, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-screen w-full overflow-hidden">
+
+  <!-- 3D WebGL Viewport -->
+  <canvas id="game-canvas" aria-label="3D Bus Simulator Viewport"></canvas>
+
+  <!-- App Root -->
+  <div id="app-root" class="relative z-10 min-h-screen w-full pointer-events-none flex flex-col justify-between">
+
+    <!-- ==================== MAIN MENU ==================== -->
+    <section id="screen-main-menu" class="pointer-events-auto min-h-screen w-full flex flex-col justify-between p-gutter-md md:p-gutter-lg bg-gradient-to-r from-dark-surface/95 via-dark-surface/85 to-dark-surface/40">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-dark-surface-container/90 border border-dark-outline-variant backdrop-blur-md">
+          <span class="material-symbols-outlined text-dark-primary text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant" id="menu-active-bus-label" data-design-text-token="label-sm">City Bus</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Coins Pill -->
+          <div class="flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-dark-surface-container/90 border border-dark-outline-variant backdrop-blur-md">
+            <span class="material-symbols-outlined text-dark-secondary text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" id="menu-coins-display" data-design-text-token="mono-sm">500</span>
+          </div>
+
+          <!-- Sound On/Off Button -->
+          <button id="btn-sound-toggle-menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sound On/Off" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container/90 border border-dark-outline-variant text-dark-on-surface backdrop-blur-md transition-transform duration-state-change ease-state-change hover:border-dark-primary active:scale-95">
+            <span class="material-symbols-outlined text-xl" id="icon-sound-menu" aria-hidden="true">volume_up</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero & Menu Actions -->
+      <div class="my-auto max-w-md flex flex-col gap-gutter-lg py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-sm text-dark-tertiary uppercase tracking-wider" data-design-text-token="label-sm">3D Transit &amp; Highway Edition</p>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance" data-design-text-token="display-lg">Ultimate Bus Simulator</h1>
+          <p class="font-body text-body-md text-dark-on-surface text-pretty max-w-prose" data-design-text-token="body-md">
+            Master realistic bus physics across 6 dynamic routes, pick up passengers, obey traffic signals, and expand your fleet.
+          </p>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-sm max-w-xs" aria-label="Main menu navigation">
+          <button id="btn-play-game" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-between px-gutter-lg py-3.5 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:brightness-110 active:scale-95">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Play Game</span>
+            </span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="btn-select-bus" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-dark-surface-container-high/90 border border-dark-outline-variant text-dark-on-surface font-label text-label-lg backdrop-blur-md transition-transform duration-state-change ease-state-change hover:border-dark-primary active:scale-95">
+              <span class="material-symbols-outlined text-xl text-dark-primary" aria-hidden="true">directions_bus</span>
+              <span data-design-text-token="label-lg">Select Bus</span>
+            </button>
+
+            <button id="btn-garage" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-dark-surface-container-high/90 border border-dark-outline-variant text-dark-on-surface font-label text-label-lg backdrop-blur-md transition-transform duration-state-change ease-state-change hover:border-dark-secondary active:scale-95">
+              <span class="material-symbols-outlined text-xl text-dark-secondary" aria-hidden="true">build</span>
+              <span data-design-text-token="label-lg">Garage</span>
+            </button>
+          </div>
+
+          <button id="btn-settings" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-dark-surface-container-high/90 border border-dark-outline-variant text-dark-on-surface font-label text-label-lg backdrop-blur-md transition-transform duration-state-change ease-state-change hover:border-dark-primary active:scale-95">
+            <span class="material-symbols-outlined text-xl text-dark-on-surface-variant" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Controls Hint -->
+      <footer class="flex flex-wrap items-center justify-between gap-gutter-sm text-dark-on-surface">
+        <div class="flex flex-wrap items-center gap-gutter-md px-gutter-md py-2 rounded-md bg-dark-surface-container/85 border border-dark-outline-variant backdrop-blur-md">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Drive: W A S D / Arrows</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Camera: C</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Horn: H</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Handbrake: Space</span>
+        </div>
+        <span class="px-gutter-md py-2 rounded-md bg-dark-surface-container/85 border border-dark-outline-variant backdrop-blur-md font-mono text-mono-sm text-dark-on-surface" id="menu-stats-summary" data-design-text-token="mono-sm">Missions Completed: 0</span>
+      </footer>
+    </section>
+
+    <!-- ==================== ROUTE / MAP SELECTION ==================== -->
+    <section id="screen-route-select" class="hidden pointer-events-auto min-h-screen w-full flex flex-col p-gutter-md md:p-gutter-lg bg-dark-surface/85 backdrop-blur-md overflow-y-auto">
+      <header class="flex items-center justify-between gap-gutter-md mb-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <button id="btn-back-from-routes" type="button" aria-label="Back to Main Menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary active:scale-95">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+          </button>
+          <div>
+            <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Select Route &amp; Mission</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Choose an environment and mission objective to begin driving.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-dark-secondary text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" id="routes-coins-display" data-design-text-token="mono-sm">500</span>
+        </div>
+      </header>
+
+      <div id="route-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch max-w-6xl w-full mx-auto">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== BUS SELECTION ==================== -->
+    <section id="screen-bus-select" class="hidden pointer-events-auto min-h-screen w-full flex flex-col p-gutter-md md:p-gutter-lg bg-dark-surface/85 backdrop-blur-md overflow-y-auto">
+      <header class="flex items-center justify-between gap-gutter-md mb-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <button id="btn-back-from-buses" type="button" aria-label="Back to Main Menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary active:scale-95">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+          </button>
+          <div>
+            <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Select Bus Fleet</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Unlock new buses using coins earned from completed missions.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-dark-secondary text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" id="buses-coins-display" data-design-text-token="mono-sm">500</span>
+        </div>
+      </header>
+
+      <div id="bus-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch max-w-6xl w-full mx-auto">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== GARAGE (UPGRADES & LIVERY) ==================== -->
+    <section id="screen-garage" class="hidden pointer-events-auto min-h-screen w-full flex flex-col justify-between p-gutter-md md:p-gutter-lg bg-gradient-to-t from-dark-surface/95 via-dark-surface/40 to-dark-surface/80">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="btn-back-from-garage" type="button" aria-label="Back to Main Menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary active:scale-95">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+          </button>
+          <div>
+            <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Bus Garage</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant" id="garage-bus-name" data-design-text-token="body-md">City Bus — Custom Paint &amp; Performance</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-dark-secondary text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" id="garage-coins-display" data-design-text-token="mono-sm">500</span>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md max-w-4xl w-full mx-auto mt-auto">
+        <!-- Paint Livery -->
+        <article class="rounded-lg bg-dark-surface-container/90 border border-dark-outline-variant p-gutter-md backdrop-blur-md">
+          <h3 class="font-title text-title-md text-dark-on-surface mb-gutter-xs" data-design-text-token="title-md">Fleet Paint Livery</h3>
+          <p class="font-body text-body-md text-dark-on-surface-variant mb-gutter-md" data-design-text-token="body-md">Apply a custom body color to your active bus.</p>
+          <div id="garage-paint-options" class="flex flex-wrap gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+
+        <!-- Performance Upgrades -->
+        <article class="rounded-lg bg-dark-surface-container/90 border border-dark-outline-variant p-gutter-md backdrop-blur-md flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Mechanical Upgrades</h3>
+          <div id="garage-upgrades-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY HUD ==================== -->
+    <section id="screen-hud" class="hidden pointer-events-none min-h-screen w-full flex flex-col justify-between p-gutter-sm md:p-gutter-md">
+      <!-- Top HUD Row -->
+      <div class="flex items-start justify-between gap-gutter-sm pointer-events-none">
+        <!-- Top-Left: Mission Progress, Passengers, Fuel, Integrity -->
+        <div class="pointer-events-auto flex flex-col gap-gutter-xs max-w-xs w-full">
+          <div class="rounded-md bg-dark-surface-container/85 border border-dark-outline-variant p-gutter-sm backdrop-blur-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-primary truncate" id="hud-route-name" data-design-text-token="label-sm">Modern City</span>
+              <span class="font-mono text-mono-sm text-dark-warning tabular-nums" id="hud-timer" data-design-text-token="mono-sm">03:00</span>
+            </div>
+            <p class="font-body text-body-md text-dark-on-surface text-pretty" id="hud-mission-status" data-design-text-token="body-md">Drive to Stop 1</p>
+            <div class="w-full h-2 rounded-full bg-dark-surface-container-high overflow-hidden">
+              <div id="hud-progress-bar" class="h-full bg-dark-tertiary transition-all duration-200" style="width: 0%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-dark-on-surface-variant">
+              <span class="font-mono text-mono-sm tabular-nums" id="hud-stops-count" data-design-text-token="mono-sm">Stops: 0/4</span>
+              <span class="font-mono text-mono-sm tabular-nums" id="hud-distance-left" data-design-text-token="mono-sm">180m</span>
+            </div>
+          </div>
+
+          <!-- Passengers, Fuel, Health -->
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <div class="rounded-md bg-dark-surface-container/85 border border-dark-outline-variant px-2.5 py-1.5 backdrop-blur-md flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base text-dark-tertiary" aria-hidden="true">group</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" id="hud-passengers" data-design-text-token="mono-sm">0/40</span>
+            </div>
+            <div class="rounded-md bg-dark-surface-container/85 border border-dark-outline-variant px-2.5 py-1.5 backdrop-blur-md flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base text-dark-warning" aria-hidden="true">local_gas_station</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" id="hud-fuel" data-design-text-token="mono-sm">100%</span>
+            </div>
+            <div class="rounded-md bg-dark-surface-container/85 border border-dark-outline-variant px-2.5 py-1.5 backdrop-blur-md flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base text-dark-error" aria-hidden="true">shield</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" id="hud-health" data-design-text-token="mono-sm">100%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Center: Dynamic Alert Toast (Boarding / Traffic Light / Collision) -->
+        <div id="hud-toast" class="hidden px-gutter-md py-2 rounded-full bg-dark-surface-container/95 border border-dark-primary text-dark-on-surface backdrop-blur-md shadow-lg">
+          <span class="font-label text-label-lg" id="hud-toast-text" data-design-text-token="label-lg">Passengers Boarding...</span>
+        </div>
+
+        <!-- Top-Right: Coins, Route Minimap, Quick Action Buttons -->
+        <div class="pointer-events-auto flex flex-col items-end gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <div class="flex items-center gap-1 px-gutter-sm py-1.5 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant backdrop-blur-md">
+              <span class="material-symbols-outlined text-base text-dark-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" id="hud-coins" data-design-text-token="mono-sm">500</span>
+            </div>
+            <button id="btn-hud-camera" type="button" aria-label="Change Camera" title="Camera (C)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface backdrop-blur-md hover:border-dark-primary active:scale-95">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">videocam</span>
+            </button>
+            <button id="btn-hud-lights" type="button" aria-label="Toggle Headlights" title="Headlights" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-warning backdrop-blur-md hover:border-dark-primary active:scale-95">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">light_mode</span>
+            </button>
+            <button id="btn-hud-sound" type="button" aria-label="Toggle Sound" title="Sound" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface backdrop-blur-md hover:border-dark-primary active:scale-95">
+              <span class="material-symbols-outlined text-lg" id="icon-sound-hud" aria-hidden="true">volume_up</span>
+            </button>
+            <button id="btn-hud-pause" type="button" aria-label="Pause Game" title="Pause" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface backdrop-blur-md hover:border-dark-primary active:scale-95">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">pause</span>
+            </button>
+          </div>
+
+          <!-- Route Minimap -->
+          <div class="rounded-md bg-dark-surface-container/85 border border-dark-outline-variant p-1.5 backdrop-blur-md">
+            <canvas id="minimap-canvas" width="136" height="136" class="rounded-sm block"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom HUD Row: Touch Steering + Speedometer + Pedals -->
+      <div class="flex items-end justify-between gap-gutter-sm pointer-events-none pb-gutter-xs">
+        <!-- Left Controls: Left & Right Steering + Horn -->
+        <div class="pointer-events-auto flex items-end gap-gutter-sm">
+          <button id="ctrl-left" type="button" aria-label="Turn Left" class="touch-btn inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-xl bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface backdrop-blur-md transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-3xl" aria-hidden="true">arrow_back</span>
+          </button>
+          <button id="ctrl-right" type="button" aria-label="Turn Right" class="touch-btn inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-xl bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface backdrop-blur-md transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-3xl" aria-hidden="true">arrow_forward</span>
+          </button>
+          <button id="ctrl-horn" type="button" aria-label="Bus Horn" class="touch-btn inline-flex items-center justify-center w-12 h-12 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-secondary backdrop-blur-md transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">campaign</span>
+          </button>
+        </div>
+
+        <!-- Center Speedometer & Gear -->
+        <div class="pointer-events-auto hidden sm:flex items-center gap-gutter-md px-gutter-lg py-2.5 rounded-xl bg-dark-surface-container/85 border border-dark-outline-variant backdrop-blur-md">
+          <div class="flex flex-col items-center">
+            <span class="font-mono text-mono-lg text-dark-on-surface tabular-nums leading-none" id="hud-speed" data-design-text-token="mono-lg">0</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">KM/H</span>
+          </div>
+          <div class="h-8 w-px bg-dark-outline-variant"></div>
+          <div class="flex flex-col items-center">
+            <span class="font-mono text-mono-sm text-dark-tertiary" id="hud-gear" data-design-text-token="mono-sm">D</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant" id="hud-cam-label" data-design-text-token="label-sm">CHASE</span>
+          </div>
+        </div>
+
+        <!-- Right Controls: Handbrake, Reverse, Brake, Accelerator -->
+        <div class="pointer-events-auto flex items-end gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <button id="ctrl-reverse" type="button" aria-label="Reverse Gear" class="touch-btn inline-flex items-center justify-center w-12 h-10 rounded-md bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm backdrop-blur-md">
+              R
+            </button>
+            <button id="ctrl-handbrake" type="button" aria-label="Handbrake" class="touch-btn inline-flex items-center justify-center w-12 h-10 rounded-md bg-dark-surface-container/85 border border-dark-outline-variant text-dark-error font-mono text-mono-sm backdrop-blur-md">
+              P
+            </button>
+          </div>
+
+          <button id="ctrl-brake" type="button" aria-label="Brake" class="touch-btn inline-flex flex-col items-center justify-center w-16 h-20 md:w-20 md:h-24 rounded-xl bg-dark-error-container/85 border border-dark-error text-dark-on-error-container backdrop-blur-md transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">pan_tool</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">BRAKE</span>
+          </button>
+
+          <button id="ctrl-gas" type="button" aria-label="Accelerate" class="touch-btn inline-flex flex-col items-center justify-center w-16 h-24 md:w-20 md:h-28 rounded-xl bg-dark-primary/90 border border-dark-primary-container text-dark-on-primary backdrop-blur-md transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">speed</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">GAS</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <dialog id="modal-settings" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settings-title" class="rounded-xl bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface p-gutter-lg max-w-md w-full backdrop:bg-dark-surface/80">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="settings-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Game Settings</h2>
+        <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Customize audio, weather, and day/night cycle.</p>
+      </div>
+      <button id="btn-close-settings" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:border hover:border-dark-primary">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Sound Effects</span>
+        <button id="set-sfx-toggle" type="button" class="px-gutter-md py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm">ON</button>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Background Music</span>
+        <button id="set-bgm-toggle" type="button" class="px-gutter-md py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm">ON</button>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Weather</span>
+        <select id="set-weather" class="rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-body text-body-md px-3 py-1.5">
+          <option value="clear">Clear Sky</option>
+          <option value="rain">Rainy</option>
+          <option value="fog">Heavy Fog</option>
+        </select>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Day / Night</span>
+        <select id="set-time" class="rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-body text-body-md px-3 py-1.5">
+          <option value="cycle">Dynamic Cycle</option>
+          <option value="day">Bright Day</option>
+          <option value="sunset">Golden Sunset</option>
+          <option value="night">Night</option>
+        </select>
+      </div>
+    </div>
+
+    <footer class="flex justify-end">
+      <button id="btn-save-settings" type="button" class="px-gutter-lg py-2.5 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg hover:brightness-110">
+        <span data-design-text-token="label-lg">Done</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- ==================== PAUSE MODAL ==================== -->
+  <dialog id="modal-pause" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="pause-title" class="rounded-xl bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface p-gutter-lg max-w-sm w-full backdrop:bg-dark-surface/80">
+    <h2 id="pause-title" class="font-headline text-headline-md text-dark-on-surface mb-gutter-xs" data-design-text-token="headline-md">Game Paused</h2>
+    <p class="font-body text-body-md text-dark-on-surface-variant mb-gutter-lg" data-design-text-token="body-md">Take a breather or adjust your route.</p>
+    <div class="flex flex-col gap-gutter-sm">
+      <button id="btn-resume-game" type="button" class="w-full py-3 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg">Resume Driving</button>
+      <button id="btn-restart-from-pause" type="button" class="w-full py-3 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-lg">Restart Mission</button>
+      <button id="btn-quit-to-menu" type="button" class="w-full py-3 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-error font-label text-label-lg">Exit to Main Menu</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== MISSION RESULT / GAME OVER MODAL ==================== -->
+  <dialog id="modal-result" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="result-title" class="rounded-xl bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface p-gutter-lg max-w-md w-full backdrop:bg-dark-surface/85">
+    <div class="flex items-center gap-gutter-sm mb-gutter-sm">
+      <span id="result-icon" class="material-symbols-outlined text-3xl text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+      <h2 id="result-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Mission Complete!</h2>
+    </div>
+    <p id="result-subtitle" class="font-body text-body-md text-dark-on-surface-variant mb-gutter-md" data-design-text-token="body-md">All passengers arrived safely on schedule.</p>
+
+    <div id="result-breakdown" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md mb-gutter-lg flex flex-col gap-gutter-xs">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="flex justify-end gap-gutter-sm">
+      <button id="btn-result-menu" type="button" class="px-gutter-md py-2.5 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-lg">Main Menu</button>
+      <button id="btn-result-retry" type="button" class="px-gutter-lg py-2.5 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg">Play Again</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== GAME ENGINE SCRIPT ==================== -->
+  <script>
+  (function () {
+    'use strict';
+
+    // -------------------------------------------------------------------------
+    // 1. PERSISTENT GAME STATE
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = 'ultimate_bus_sim_save_v1';
+    const DEFAULT_SAVE = {
+      coins: 500,
+      unlockedBuses: ['city'],
+      selectedBus: 'city',
+      busColor: null,
+      upgrades: { engine: 0, brakes: 0, fuel: 0 },
+      missionsCompleted: 0,
+      settings: { sfx: true, bgm: true, weather: 'clear', time: 'cycle' }
+    };
+
+    let save = JSON.parse(JSON.stringify(DEFAULT_SAVE));
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        save = Object.assign({}, DEFAULT_SAVE, parsed);
+        save.upgrades = Object.assign({}, DEFAULT_SAVE.upgrades, parsed.upgrades || {});
+        save.settings = Object.assign({}, DEFAULT_SAVE.settings, parsed.settings || {});
+      }
+    } catch (e) {}
+
+    function persistSave() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+      } catch (e) {}
+      syncCoinDisplays();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. DATA DEFINITIONS: BUSES, MAPS/MISSIONS, LIVERIES
+    // -------------------------------------------------------------------------
+    const BUS_CATALOG = [
+      {
+        id: 'city',
+        name: 'City Bus',
+        subtitle: 'Urban Transit • 40 Seats',
+        price: 0,
+        color: 0x1d6bff,
+        accent: 0xffffff,
+        length: 9.2,
+        width: 2.5,
+        height: 3.1,
+        doubleDecker: false,
+        maxSpeed: 68,
+        accel: 16,
+        brakePower: 28,
+        handling: 2.4,
+        capacity: 40,
+        desc: 'Agile metropolitan transit bus built for tight city corners and frequent stops.'
+      },
+      {
+        id: 'school',
+        name: 'School Bus',
+        subtitle: 'District Cruiser • 36 Seats',
+        price: 350,
+        color: 0xf59e0b,
+        accent: 0x18181b,
+        length: 8.6,
+        width: 2.45,
+        height: 3.0,
+        doubleDecker: false,
+        maxSpeed: 62,
+        accel: 15,
+        brakePower: 30,
+        handling: 2.5,
+        capacity: 36,
+        desc: 'Reinforced yellow safety coach with high-visibility striping and steady braking.'
+      },
+      {
+        id: 'luxury',
+        name: 'Luxury Coach Bus',
+        subtitle: 'Grand Tourer • 52 Seats',
+        price: 750,
+        color: 0x1e3a8a,
+        accent: 0xfbbf24,
+        length: 11.0,
+        width: 2.55,
+        height: 3.4,
+        doubleDecker: false,
+        maxSpeed: 88,
+        accel: 18,
+        brakePower: 29,
+        handling: 2.1,
+        capacity: 52,
+        desc: 'High-deck intercity coach engineered for long-distance highway comfort and speed.'
+      },
+      {
+        id: 'double',
+        name: 'Double-Decker Bus',
+        subtitle: 'Metro Sightseer • 74 Seats',
+        price: 1200,
+        color: 0xdc2626,
+        accent: 0xfef2f2,
+        length: 9.8,
+        width: 2.55,
+        height: 4.35,
+        doubleDecker: true,
+        maxSpeed: 65,
+        accel: 14,
+        brakePower: 26,
+        handling: 1.95,
+        capacity: 74,
+        desc: 'Iconic two-story urban giant carrying massive passenger loads across downtown.'
+      },
+      {
+        id: 'electric',
+        name: 'Modern Electric Bus',
+        subtitle: 'Zero-Emission EV • 44 Seats',
+        price: 1800,
+        color: 0x059669,
+        accent: 0x38bdf8,
+        length: 9.6,
+        width: 2.55,
+        height: 3.25,
+        doubleDecker: false,
+        maxSpeed: 84,
+        accel: 24,
+        brakePower: 34,
+        handling: 2.65,
+        capacity: 44,
+        desc: 'Instant electric torque, regenerative braking, and whisper-quiet futuristic styling.'
+      }
+    ];
+
+    const PAINT_COLORS = [
+      { name: 'Factory', hex: null, css: 'linear-gradient(135deg,#94AAFF,#FF7B04)' },
+      { name: 'Cobalt', hex: 0x0057ff, css: '#0057ff' },
+      { name: 'Crimson', hex: 0xdc2626, css: '#dc2626' },
+      { name: 'Amber', hex: 0xf59e0b, css: '#f59e0b' },
+      { name: 'Emerald', hex: 0x10b981, css: '#10b981' },
+      { name: 'Obsidian', hex: 0x1f2937, css: '#1f2937' },
+      { name: 'Pearl', hex: 0xe2e8f0, css: '#e2e8f0' }
+    ];
+
+    const MAPS_CATALOG = [
+      {
+        id: 'modern_city',
+        name: 'Modern City',
+        mission: 'Pick up & drop off passengers across 4 downtown stops.',
+        stops: 4,
+        timeLimit: 180,
+        reward: 250,
+        theme: 'city',
+        skyDay: 0x60a5fa,
+        groundColor: 0x334155,
+        roadWidth: 14,
+        trafficCount: 14,
+        pedCount: 16,
+        defaultNight: false,
+        badge: '4 Stops • +250 Coins'
+      },
+      {
+        id: 'village',
+        name: 'Village Roads',
+        mission: 'Drive through scenic countryside lanes with zero accidents.',
+        stops: 3,
+        timeLimit: 160,
+        reward: 220,
+        theme: 'village',
+        skyDay: 0x7dd3fc,
+        groundColor: 0x3f6212,
+        roadWidth: 11,
+        trafficCount: 7,
+        pedCount: 10,
+        defaultNight: false,
+        badge: '3 Stops • +220 Coins'
+      },
+      {
+        id: 'mountain',
+        name: 'Mountain Roads',
+        mission: 'Conquer winding alpine passes and deliver hikers safely.',
+        stops: 4,
+        timeLimit: 200,
+        reward: 340,
+        theme: 'mountain',
+        skyDay: 0x93c5fd,
+        groundColor: 0x475569,
+        roadWidth: 11.5,
+        trafficCount: 8,
+        pedCount: 6,
+        defaultNight: false,
+        badge: '4 Stops • +340 Coins'
+      },
+      {
+        id: 'highway',
+        name: 'Highway',
+        mission: 'Complete a long-distance express run before time runs out.',
+        stops: 3,
+        timeLimit: 150,
+        reward: 300,
+        theme: 'highway',
+        skyDay: 0x38bdf8,
+        groundColor: 0x365314,
+        roadWidth: 18,
+        trafficCount: 18,
+        pedCount: 0,
+        defaultNight: false,
+        badge: 'Express • +300 Coins'
+      },
+      {
+        id: 'airport',
+        name: 'Airport Route',
+        mission: 'Shuttle travelers between city hotels and airport terminals.',
+        stops: 4,
+        timeLimit: 175,
+        reward: 320,
+        theme: 'airport',
+        skyDay: 0x60a5fa,
+        groundColor: 0x475569,
+        roadWidth: 15,
+        trafficCount: 12,
+        pedCount: 14,
+        defaultNight: false,
+        badge: '4 Stops • +320 Coins'
+      },
+      {
+        id: 'night_city',
+        name: 'Night City',
+        mission: 'Obey all traffic signals along neon-lit avenues at night.',
+        stops: 4,
+        timeLimit: 190,
+        reward: 400,
+        theme: 'night',
+        skyDay: 0x090d24,
+        groundColor: 0x1e293b,
+        roadWidth: 14,
+        trafficCount: 14,
+        pedCount: 12,
+        defaultNight: true,
+        badge: 'Night • +400 Coins'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 3. SYNTHESIZED WEB AUDIO ENGINE
+    // -------------------------------------------------------------------------
+    const AudioEngine = {
+      ctx: null,
+      engineOsc: null,
+      engineGain: null,
+      bgmTimer: null,
+      initialized: false,
+
+      init() {
+        if (this.initialized) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          this.ctx = new AC();
+
+          // Continuous Engine Hum
+          this.engineOsc = this.ctx.createOscillator();
+          this.engineOsc.type = 'sawtooth';
+          this.engineOsc.frequency.value = 52;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 180;
+
+          this.engineGain = this.ctx.createGain();
+          this.engineGain.gain.value = 0.0;
+
+          this.engineOsc.connect(filter);
+          filter.connect(this.engineGain);
+          this.engineGain.connect(this.ctx.destination);
+          this.engineOsc.start();
+          this.initialized = true;
+          this.startBgmLoop();
+        } catch (e) {}
+      },
+
+      resume() {
+        if (!this.initialized) this.init();
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      updateEngine(speedRatio, active) {
+        if (!this.initialized || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        if (!active || !save.settings.sfx) {
+          this.engineGain.gain.setTargetAtTime(0, now, 0.08);
+          return;
+        }
+        const targetFreq = 48 + Math.abs(speedRatio) * 95;
+        const targetGain = 0.035 + Math.abs(speedRatio) * 0.055;
+        this.engineOsc.frequency.setTargetAtTime(targetFreq, now, 0.06);
+        this.engineGain.gain.setTargetAtTime(targetGain, now, 0.08);
+      },
+
+      playHorn() {
+        if (!save.settings.sfx) return;
+        this.resume();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [220, 277.18].forEach(freq => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        });
+      },
+
+      playPassengerChime() {
+        if (!save.settings.sfx) return;
+        this.resume();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [587.33, 880].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.09, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 0.36);
+        });
+      },
+
+      playCrash() {
+        if (!save.settings.sfx) return;
+        this.resume();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const bufferSize = this.ctx.sampleRate * 0.25;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        noise.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start(now);
+      },
+
+      startBgmLoop() {
+        if (this.bgmTimer) clearInterval(this.bgmTimer);
+        const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 349.23];
+        let step = 0;
+        this.bgmTimer = setInterval(() => {
+          if (!save.settings.bgm || !this.ctx || this.ctx.state !== 'running') return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(notes[step % notes.length] * 0.5, now);
+          gain.gain.setValueAtTime(0.022, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+          step++;
+        }, 420);
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // 4. THREE.JS 3D SCENE, BUS BUILDER, WORLD & TRAFFIC
+    // -------------------------------------------------------------------------
+    const canvas = document.getElementById('game-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1536);
+    scene.fog = new THREE.FogExp2(0x0b1536, 0.0045);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.3, 450);
+    camera.position.set(0, 6, 14);
+
+    // Lights
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.85);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
+    dirLight.position.set(40, 70, 30);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    dirLight.shadow.camera.near = 5;
+    dirLight.shadow.camera.far = 180;
+    const d = 55;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+    scene.add(dirLight.target);
+
+    // Rain Particle System
+    const rainCount = 900;
+    const rainGeo = new THREE.BufferGeometry();
+    const rainPositions = new Float32Array(rainCount * 3);
+    for (let i = 0; i < rainCount; i++) {
+      rainPositions[i * 3] = (Math.random() - 0.5) * 90;
+      rainPositions[i * 3 + 1] = Math.random() * 40;
+      rainPositions[i * 3 + 2] = (Math.random() - 0.5) * 90;
+    }
+    rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPositions, 3));
+    const rainMat = new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.22, transparent: true, opacity: 0.65 });
+    const rainSystem = new THREE.Points(rainGeo, rainMat);
+    rainSystem.visible = false;
+    scene.add(rainSystem);
+
+    // Build 3D Bus Model
+    function createBusMesh(busSpec, overrideColor) {
+      const group = new THREE.Group();
+      const bodyColor = overrideColor !== null && overrideColor !== undefined ? overrideColor : busSpec.color;
+      const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.35, metalness: 0.25 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: busSpec.accent, roughness: 0.4, metalness: 0.3 });
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.1, metalness: 0.85 });
+      const tireMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.85 });
+      const rimMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.3, metalness: 0.8 });
+
+      const L = busSpec.length;
+      const W = busSpec.width;
+      const H = busSpec.height;
+
+      // Main chassis
+      const chassisH = busSpec.doubleDecker ? H - 1.2 : H - 0.55;
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(W, chassisH, L), bodyMat);
+      chassis.position.y = 0.55 + chassisH / 2;
+      chassis.castShadow = true;
+      chassis.receiveShadow = true;
+      group.add(chassis);
+
+      // Accent stripe
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(W + 0.04, 0.22, L + 0.02), accentMat);
+      stripe.position.y = 1.25;
+      group.add(stripe);
+
+      // Windshield
+      const windshield = new THREE.Mesh(new THREE.BoxGeometry(W - 0.24, 1.15, 0.1), glassMat);
+      windshield.position.set(0, 2.0, -L / 2 - 0.01);
+      group.add(windshield);
+
+      // Side windows strip
+      const sideWin = new THREE.Mesh(new THREE.BoxGeometry(W + 0.03, 0.95, L * 0.78), glassMat);
+      sideWin.position.set(0, 2.1, 0.2);
+      group.add(sideWin);
+
+      // Double-decker upper level
+      if (busSpec.doubleDecker) {
+        const upperWin = new THREE.Mesh(new THREE.BoxGeometry(W + 0.03, 0.9, L * 0.82), glassMat);
+        upperWin.position.set(0, 3.45, 0);
+        group.add(upperWin);
+      }
+
+      // EV rooftop battery pod
+      if (busSpec.id === 'electric') {
+        const pod = new THREE.Mesh(new THREE.BoxGeometry(W * 0.7, 0.32, L * 0.5), accentMat);
+        pod.position.set(0, H + 0.14, 0);
+        group.add(pod);
+      }
+
+      // LED Route Sign
+      const ledMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+      const ledSign = new THREE.Mesh(new THREE.BoxGeometry(W * 0.55, 0.22, 0.08), ledMat);
+      ledSign.position.set(0, 2.75, -L / 2 - 0.02);
+      group.add(ledSign);
+
+      // Headlights & SpotLights
+      const headMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      const hlLeft = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.2, 0.08), headMat);
+      hlLeft.position.set(-W * 0.34, 0.85, -L / 2 - 0.02);
+      const hlRight = hlLeft.clone();
+      hlRight.position.x = W * 0.34;
+      group.add(hlLeft, hlRight);
+
+      const spotLight = new THREE.SpotLight(0xfef9c3, 1.8, 55, Math.PI / 5, 0.4, 1.2);
+      spotLight.position.set(0, 1.2, -L / 2);
+      spotLight.target.position.set(0, 0.3, -L / 2 - 22);
+      group.add(spotLight);
+      group.add(spotLight.target);
+
+      // Brake Lights
+      const brakeMat = new THREE.MeshBasicMaterial({ color: 0x7f1d1d });
+      const blLeft = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.22, 0.08), brakeMat);
+      blLeft.position.set(-W * 0.35, 0.95, L / 2 + 0.02);
+      const blRight = blLeft.clone();
+      blRight.position.x = W * 0.35;
+      group.add(blLeft, blRight);
+
+      // Wheels (4 wheels)
+      const wheelGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.34, 18);
+      wheelGeo.rotateZ(Math.PI / 2);
+      const rimGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.36, 12);
+      rimGeo.rotateZ(Math.PI / 2);
+
+      const wheelPositions = [
+        [-W / 2 - 0.02, 0.48, -L * 0.32],
+        [W / 2 + 0.02, 0.48, -L * 0.32],
+        [-W / 2 - 0.02, 0.48, L * 0.32],
+        [W / 2 + 0.02, 0.48, L * 0.32]
+      ];
+      const wheels = [];
+      wheelPositions.forEach((pos, idx) => {
+        const wPivot = new THREE.Group();
+        wPivot.position.set(pos[0], pos[1], pos[2]);
+        const tire = new THREE.Mesh(wheelGeo, tireMat);
+        tire.castShadow = true;
+        const rim = new THREE.Mesh(rimGeo, rimMat);
+        wPivot.add(tire, rim);
+        group.add(wPivot);
+        wheels.push({ pivot: wPivot, isFront: idx < 2 });
+      });
+
+      group.userData = { wheels, brakeMat, headMat, spotLight };
+      return group;
+    }
+
+    // World & Gameplay State
+    let worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    let playerBus = null;
+    let routeWaypoints = [];
+    let busStops = [];
+    let trafficLights = [];
+    let aiVehicles = [];
+    let pedestrians = [];
+    let colliders = [];
+
+    const gameState = {
+      mode: 'menu', // 'menu', 'garage', 'playing', 'paused', 'gameover'
+      map: MAPS_CATALOG[0],
+      busSpec: BUS_CATALOG[0],
+      x: 0,
+      z: 0,
+      heading: 0, // radians, 0 = -Z
+      speed: 0,   // m/s
+      steerAngle: 0,
+      reverse: false,
+      handbrake: false,
+      headlightsOn: true,
+      cameraMode: 0, // 0: Chase, 1: Close, 2: Hood/Cockpit, 3: Cinematic
+      fuel: 100,
+      health: 100,
+      passengers: 0,
+      currentStopIdx: 0,
+      stopsCompleted: 0,
+      timeRemaining: 180,
+      accidents: 0,
+      signalViolations: 0,
+      boardingTimer: 0,
+      toastTimer: 0,
+      dayTime: 0.25 // 0..1
+    };
+
+    // Build Procedural Route & Environment
+    function buildEnvironment(mapSpec) {
+      scene.remove(worldGroup);
+      worldGroup = new THREE.Group();
+      scene.add(worldGroup);
+
+      routeWaypoints = [];
+      busStops = [];
+      trafficLights = [];
+      aiVehicles = [];
+      pedestrians = [];
+      colliders = [];
+
+      // Create a large rectangular/scenic loop road (~260m x 260m)
+      // Loop corners: (0,0) -> (0,-220) -> (220,-220) -> (220,0) -> (0,0)
+      routeWaypoints = [
+        new THREE.Vector3(0, 0, -220),
+        new THREE.Vector3(220, 0, -220),
+        new THREE.Vector3(220, 0, 0),
+        new THREE.Vector3(0, 0, 0)
+      ];
+
+      // Ground plane
+      const groundMat = new THREE.MeshStandardMaterial({ color: mapSpec.groundColor, roughness: 0.95 });
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(750, 750), groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.set(110, -0.05, -110);
+      ground.receiveShadow = true;
+      worldGroup.add(ground);
+
+      // Build 4 road segments
+      const roadMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 });
+      const lineMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      const rw = mapSpec.roadWidth;
+
+      function addRoadSegment(x1, z1, x2, z2) {
+        const dx = x2 - x1;
+        const dz = z2 - z1;
+        const len = Math.hypot(dx, dz) + rw;
+        const cx = (x1 + x2) / 2;
+        const cz = (z1 + z2) / 2;
+        const angle = Math.atan2(dx, dz);
+
+        const road = new THREE.Mesh(new THREE.PlaneGeometry(rw, len), roadMat);
+        road.rotation.x = -Math.PI / 2;
+        road.rotation.z = angle;
+        road.position.set(cx, 0.01, cz);
+        road.receiveShadow = true;
+        worldGroup.add(road);
+
+        // Dashed center lines
+        const dashCount = Math.floor(len / 10);
+        for (let i = 0; i < dashCount; i++) {
+          const t = (i + 0.5) / dashCount - 0.5;
+          const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 4.2), lineMat);
+          dash.rotation.x = -Math.PI / 2;
+          dash.rotation.z = angle;
+          dash.position.set(cx + Math.sin(angle) * t * len, 0.02, cz + Math.cos(angle) * t * len);
+          worldGroup.add(dash);
+        }
+      }
+
+      addRoadSegment(0, 0, 0, -220);
+      addRoadSegment(0, -220, 220, -220);
+      addRoadSegment(220, -220, 220, 0);
+      addRoadSegment(220, 0, 0, 0);
+
+      // Bus Stops along the loop
+      const stopCoords = [
+        { x: 5.5, z: -110, label: 'Central Plaza' },
+        { x: 110, z: -214.5, label: 'North Station' },
+        { x: 214.5, z: -110, label: 'East Terminal' },
+        { x: 110, z: -5.5, label: 'Grand Depot' }
+      ].slice(0, mapSpec.stops);
+
+      stopCoords.forEach((sc, idx) => {
+        const stopGroup = new THREE.Group();
+        stopGroup.position.set(sc.x, 0, sc.z);
+
+        // Glowing pickup ring
+        const ringGeo = new THREE.RingGeometry(3.2, 4.0, 24);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.05;
+        stopGroup.add(ring);
+
+        // Shelter
+        const shelter = new THREE.Mesh(
+          new THREE.BoxGeometry(4.2, 2.6, 1.6),
+          new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.4, transparent: true, opacity: 0.75 })
+        );
+        shelter.position.set(0, 1.3, 4.5);
+        stopGroup.add(shelter);
+
+        // Waiting 3D passengers
+        const paxGroup = new THREE.Group();
+        for (let p = 0; p < 3; p++) {
+          const pax = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.25, 0.25, 1.5, 8),
+            new THREE.MeshStandardMaterial({ color: [0xfbbf24, 0xf472b6, 0x38bdf8][p] })
+          );
+          pax.position.set(-1.2 + p * 1.1, 0.75, 3.2);
+          paxGroup.add(pax);
+        }
+        stopGroup.add(paxGroup);
+
+        worldGroup.add(stopGroup);
+        busStops.push({
+          x: sc.x,
+          z: sc.z,
+          label: sc.label,
+          ring,
+          paxGroup,
+          completed: false
+        });
+      });
+
+      // Traffic Lights at 2 intersections
+      const tlPositions = [
+        { x: 8, z: -210, axis: 'z' },
+        { x: 210, z: -10, axis: 'x' }
+      ];
+      tlPositions.forEach((tlp, idx) => {
+        const pole = new THREE.Group();
+        pole.position.set(tlp.x, 0, tlp.z);
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 5.5, 8), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+        post.position.y = 2.75;
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.8, 0.6), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+        box.position.y = 5.2;
+        const redM = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+        const greenM = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 10), idx === 0 ? greenM : redM);
+        bulb.position.set(0, 5.2, 0.32);
+        pole.add(post, box, bulb);
+        worldGroup.add(pole);
+
+        trafficLights.push({
+          x: tlp.x,
+          z: tlp.z,
+          bulb,
+          state: idx === 0 ? 'green' : 'red',
+          timer: idx * 7,
+          penalized: false
+        });
+      });
+
+      // Theme Scenery (Buildings, Trees, Mountains, Airport, Streetlights)
+      const treeTrunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f });
+      const treeLeafMat = new THREE.MeshStandardMaterial({ color: 0x15803d });
+
+      function addTree(tx, tz) {
+        const g = new THREE.Group();
+        g.position.set(tx, 0, tz);
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.4, 2.2, 7), treeTrunkMat);
+        trunk.position.y = 1.1;
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(2.0, 4.5, 8), treeLeafMat);
+        crown.position.y = 4.2;
+        crown.castShadow = true;
+        g.add(trunk, crown);
+        worldGroup.add(g);
+      }
+
+      function addBuilding(bx, bz, bw, bh, bd, color) {
+        const b = new THREE.Mesh(
+          new THREE.BoxGeometry(bw, bh, bd),
+          new THREE.MeshStandardMaterial({
+            color,
+            roughness: 0.6,
+            emissive: mapSpec.defaultNight ? color : 0x000000,
+            emissiveIntensity: mapSpec.defaultNight ? 0.18 : 0
+          })
+        );
+        b.position.set(bx, bh / 2, bz);
+        b.castShadow = true;
+        b.receiveShadow = true;
+        worldGroup.add(b);
+        colliders.push({ x: bx, z: bz, hw: bw / 2, hd: bd / 2 });
+      }
+
+      // Populate inner city block & outer perimeter
+      for (let i = 0; i < 28; i++) {
+        const rx = 25 + Math.random() * 170;
+        const rz = -25 - Math.random() * 170;
+        if (mapSpec.theme === 'city' || mapSpec.theme === 'night') {
+          const colors = [0x334155, 0x1e293b, 0x475569, 0x1d4ed8, 0x0f766e];
+          addBuilding(rx, rz, 12 + Math.random() * 10, 14 + Math.random() * 34, 12 + Math.random() * 10, colors[i % colors.length]);
+        } else if (mapSpec.theme === 'village') {
+          if (i % 2 === 0) addBuilding(rx, rz, 8, 5.5, 7, 0xd97706);
+          else addTree(rx, rz);
+        } else if (mapSpec.theme === 'mountain') {
+          if (i % 3 === 0) {
+            const peak = new THREE.Mesh(
+              new THREE.ConeGeometry(16 + Math.random() * 12, 26 + Math.random() * 24, 6),
+              new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9 })
+            );
+            peak.position.set(rx, 12, rz);
+            worldGroup.add(peak);
+          } else {
+            addTree(rx, rz);
+          }
+        } else if (mapSpec.theme === 'airport') {
+          if (i < 4) {
+            addBuilding(50 + i * 35, -110, 26, 12, 16, 0x94a3b8);
+          } else if (i === 5) {
+            // Control tower
+            addBuilding(110, -70, 8, 36, 8, 0xe2e8f0);
+          } else {
+            addTree(rx, rz);
+          }
+        } else {
+          // Highway
+          addTree(rx, rz);
+        }
+      }
+
+      // Outer trees & streetlights along roads
+      for (let s = 0; s <= 220; s += 35) {
+        addTree(-18, -s);
+        addTree(238, -s);
+        // Streetlight
+        const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 6, 6), new THREE.MeshStandardMaterial({ color: 0x64748b }));
+        lamp.position.set(-9, 3, -s);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+        bulb.position.set(-9, 6.1, -s);
+        worldGroup.add(lamp, bulb);
+      }
+
+      // AI Traffic (Cars, Trucks, Motorcycles)
+      const trafficTypes = [
+        { type: 'car', w: 1.9, h: 1.4, l: 4.2, color: 0xef4444, speed: 12 },
+        { type: 'truck', w: 2.4, h: 2.9, l: 7.0, color: 0x3b82f6, speed: 9.5 },
+        { type: 'moto', w: 0.85, h: 1.2, l: 2.1, color: 0x10b981, speed: 15 }
+      ];
+      for (let i = 0; i < mapSpec.trafficCount; i++) {
+        const spec = trafficTypes[i % trafficTypes.length];
+        const vMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(spec.w, spec.h, spec.l),
+          new THREE.MeshStandardMaterial({ color: spec.color, roughness: 0.4 })
+        );
+        const leg = i % 4;
+        const pos = Math.random() * 200;
+        let vx = 0, vz = 0, rot = 0;
+        if (leg === 0) { vx = 3.2; vz = -pos; rot = 0; }
+        else if (leg === 1) { vx = pos; vz = -216.8; rot = -Math.PI / 2; }
+        else if (leg === 2) { vx = 216.8; vz = -220 + pos; rot = Math.PI; }
+        else { vx = 220 - pos; vz = -3.2; rot = Math.PI / 2; }
+        vMesh.position.set(vx, spec.h / 2 + 0.1, vz);
+        vMesh.rotation.y = rot;
+        vMesh.castShadow = true;
+        worldGroup.add(vMesh);
+        aiVehicles.push({ mesh: vMesh, leg, speed: spec.speed, w: spec.w, l: spec.l });
+      }
+
+      // Pedestrians
+      for (let i = 0; i < mapSpec.pedCount; i++) {
+        const ped = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.25, 0.25, 1.6, 8),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24 })
+        );
+        const px = -10 + Math.random() * 2;
+        const pz = -Math.random() * 210;
+        ped.position.set(px, 0.8, pz);
+        worldGroup.add(ped);
+        pedestrians.push({ mesh: ped, dir: Math.random() > 0.5 ? 1 : -1, baseZ: pz });
+      }
+    }
+
+    function spawnPlayerBus() {
+      if (playerBus) scene.remove(playerBus);
+      const busSpec = BUS_CATALOG.find(b => b.id === save.selectedBus) || BUS_CATALOG[0];
+      gameState.busSpec = busSpec;
+      playerBus = createBusMesh(busSpec, save.busColor);
+      playerBus.position.set(gameState.x, 0, gameState.z);
+      playerBus.rotation.y = gameState.heading;
+      scene.add(playerBus);
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. INPUT HANDLING (KEYBOARD + MOBILE TOUCH)
+    // -------------------------------------------------------------------------
+    const keys = {};
+    const touchState = { left: false, right: false, gas: false, brake: false };
+
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (gameState.mode === 'playing') {
+        if (e.code === 'KeyC') cycleCamera();
+        if (e.code === 'KeyH') AudioEngine.playHorn();
+        if (e.code === 'KeyR') toggleReverse();
+        if (e.code === 'Space') {
+          e.preventDefault();
+          toggleHandbrake();
+        }
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+    });
+
+    function bindHoldButton(id, prop) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const start = (e) => { e.preventDefault(); AudioEngine.resume(); touchState[prop] = true; el.classList.add('active-press'); };
+      const end = (e) => { e.preventDefault(); touchState[prop] = false; el.classList.remove('active-press'); };
+      el.addEventListener('pointerdown', start);
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointerleave', end);
+      el.addEventListener('pointercancel', end);
+    }
+    bindHoldButton('ctrl-left', 'left');
+    bindHoldButton('ctrl-right', 'right');
+    bindHoldButton('ctrl-gas', 'gas');
+    bindHoldButton('ctrl-brake', 'brake');
+
+    document.getElementById('ctrl-horn').addEventListener('click', () => AudioEngine.playHorn());
+    document.getElementById('ctrl-reverse').addEventListener('click', toggleReverse);
+    document.getElementById('ctrl-handbrake').addEventListener('click', toggleHandbrake);
+    document.getElementById('btn-hud-camera').addEventListener('click', cycleCamera);
+    document.getElementById('btn-hud-lights').addEventListener('click', toggleHeadlights);
+
+    function toggleReverse() {
+      gameState.reverse = !gameState.reverse;
+      document.getElementById('ctrl-reverse').classList.toggle('bg-dark-secondary', gameState.reverse);
+      document.getElementById('ctrl-reverse').classList.toggle('text-dark-on-secondary', gameState.reverse);
+      document.getElementById('hud-gear').textContent = gameState.handbrake ? 'P' : (gameState.reverse ? 'R' : 'D');
+    }
+
+    function toggleHandbrake() {
+      gameState.handbrake = !gameState.handbrake;
+      document.getElementById('ctrl-handbrake').classList.toggle('bg-dark-error', gameState.handbrake);
+      document.getElementById('ctrl-handbrake').classList.toggle('text-dark-on-error', gameState.handbrake);
+      document.getElementById('hud-gear').textContent = gameState.handbrake ? 'P' : (gameState.reverse ? 'R' : 'D');
+    }
+
+    function toggleHeadlights() {
+      gameState.headlightsOn = !gameState.headlightsOn;
+      if (playerBus && playerBus.userData.spotLight) {
+        playerBus.userData.spotLight.intensity = gameState.headlightsOn ? 1.8 : 0;
+      }
+    }
+
+    const CAM_LABELS = ['CHASE', 'CLOSE', 'COCKPIT', 'ORBIT'];
+    function cycleCamera() {
+      gameState.cameraMode = (gameState.cameraMode + 1) % 4;
+      document.getElementById('hud-cam-label').textContent = CAM_LABELS[gameState.cameraMode];
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. UI NAVIGATION & CATALOG RENDERERS
+    // -------------------------------------------------------------------------
+    const screens = {
+      menu: document.getElementById('screen-main-menu'),
+      routes: document.getElementById('screen-route-select'),
+      buses: document.getElementById('screen-bus-select'),
+      garage: document.getElementById('screen-garage'),
+      hud: document.getElementById('screen-hud')
+    };
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      if (screens[name]) screens[name].classList.remove('hidden');
+    }
+
+    function syncCoinDisplays() {
+      ['menu-coins-display', 'routes-coins-display', 'buses-coins-display', 'garage-coins-display', 'hud-coins'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = save.coins;
+      });
+      const activeBus = BUS_CATALOG.find(b => b.id === save.selectedBus) || BUS_CATALOG[0];
+      const lbl = document.getElementById('menu-active-bus-label');
+      if (lbl) lbl.textContent = activeBus.name;
+      const sum = document.getElementById('menu-stats-summary');
+      if (sum) sum.textContent = 'Missions Completed: ' + save.missionsCompleted;
+    }
+
+    function renderRoutes() {
+      const grid = document.getElementById('route-cards-grid');
+      grid.innerHTML = '';
+      MAPS_CATALOG.forEach(m => {
+        const card = document.createElement('div');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.className = 'rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md cursor-pointer transition-transform duration-state-change hover:border-dark-primary active:scale-95';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+              <h3 class="font-headline text-headline-md text-dark-on-surface">${m.name}</h3>
+              <span class="px-2.5 py-1 rounded-full bg-dark-surface-container-high font-label text-label-sm text-dark-secondary">${m.badge}</span>
+            </div>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">${m.mission}</p>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant/50">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">Time Limit: ${Math.floor(m.timeLimit / 60)}m ${m.timeLimit % 60}s</span>
+            <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-primary">
+              Drive <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        `;
+        card.addEventListener('click', () => startMission(m));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderBusFleet() {
+      const grid = document.getElementById('bus-cards-grid');
+      grid.innerHTML = '';
+      BUS_CATALOG.forEach(b => {
+        const unlocked = save.unlockedBuses.includes(b.id);
+        const selected = save.selectedBus === b.id;
+        const card = document.createElement('article');
+        card.className = `rounded-lg bg-dark-surface-container border ${selected ? 'border-dark-primary' : 'border-dark-outline-variant'} p-gutter-md flex flex-col justify-between gap-gutter-md`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+              <h3 class="font-headline text-headline-md text-dark-on-surface">${b.name}</h3>
+              <span class="w-4 h-4 rounded-full border border-dark-outline-variant" style="background-color: #${b.color.toString(16).padStart(6, '0')}"></span>
+            </div>
+            <p class="font-label text-label-sm text-dark-tertiary mb-gutter-xs">${b.subtitle}</p>
+            <p class="font-body text-body-md text-dark-on-surface-variant mb-gutter-sm">${b.desc}</p>
+            <div class="grid grid-cols-2 gap-gutter-xs font-mono text-mono-sm text-dark-on-surface-variant">
+              <span>Top Speed: ${b.maxSpeed} km/h</span>
+              <span>Handling: ${(b.handling * 10).toFixed(0)}</span>
+            </div>
+          </div>
+          <footer>
+            <button type="button" class="w-full py-2.5 px-gutter-md rounded-md font-label text-label-lg transition-transform active:scale-95 ${
+              selected ? 'bg-dark-tertiary text-dark-on-tertiary' :
+              unlocked ? 'bg-dark-primary text-dark-on-primary' :
+              save.coins >= b.price ? 'bg-dark-secondary text-dark-on-secondary' :
+              'bg-dark-surface-container-high text-dark-on-surface-variant opacity-60'
+            }">
+              ${selected ? 'Selected' : unlocked ? 'Select Bus' : `Unlock • ${b.price} Coins`}
+            </button>
+          </footer>
+        `;
+        const btn = card.querySelector('button');
+        btn.addEventListener('click', () => {
+          if (unlocked) {
+            save.selectedBus = b.id;
+            save.busColor = null;
+            persistSave();
+            spawnPlayerBus();
+            renderBusFleet();
+          } else if (save.coins >= b.price) {
+            save.coins -= b.price;
+            save.unlockedBuses.push(b.id);
+            save.selectedBus = b.id;
+            save.busColor = null;
+            persistSave();
+            AudioEngine.playPassengerChime();
+            spawnPlayerBus();
+            renderBusFleet();
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderGarage() {
+      const activeBus = BUS_CATALOG.find(b => b.id === save.selectedBus) || BUS_CATALOG[0];
+      document.getElementById('garage-bus-name').textContent = `${activeBus.name} — Custom Paint & Performance`;
+
+      const paintWrap = document.getElementById('garage-paint-options');
+      paintWrap.innerHTML = '';
+      PAINT_COLORS.forEach(pc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isCurrent = save.busColor === pc.hex;
+        btn.className = `px-3 py-2 rounded-md border ${isCurrent ? 'border-dark-primary bg-dark-surface-container-high' : 'border-dark-outline-variant bg-dark-surface-container-low'} flex items-center gap-2 font-label text-label-sm text-dark-on-surface`;
+        btn.innerHTML = `<span class="w-4 h-4 rounded-full border border-dark-outline" style="background: ${pc.css};"></span>${pc.name}`;
+        btn.addEventListener('click', () => {
+          save.busColor = pc.hex;
+          persistSave();
+          spawnPlayerBus();
+          renderGarage();
+        });
+        paintWrap.appendChild(btn);
+      });
+
+      const upgWrap = document.getElementById('garage-upgrades-list');
+      upgWrap.innerHTML = '';
+      const UPGRADES = [
+        { key: 'engine', label: 'Turbo Engine (+Speed/Accel)', cost: 200 },
+        { key: 'brakes', label: 'Ceramic Brakes (+Stopping)', cost: 180 },
+        { key: 'fuel', label: 'Eco Fuel Tank (+Efficiency)', cost: 150 }
+      ];
+      UPGRADES.forEach(u => {
+        const lvl = save.upgrades[u.key] || 0;
+        const price = u.cost * (lvl + 1);
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-gutter-sm';
+        row.innerHTML = `
+          <div>
+            <div class="font-label text-label-lg text-dark-on-surface">${u.label}</div>
+            <div class="font-mono text-mono-sm text-dark-tertiary">Level ${lvl} / 3</div>
+          </div>
+          <button type="button" ${lvl >= 3 || save.coins < price ? 'disabled' : ''} class="px-3 py-1.5 rounded-md bg-dark-secondary text-dark-on-secondary font-label text-label-sm disabled:opacity-40">
+            ${lvl >= 3 ? 'MAX' : `${price} Coins`}
+          </button>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          if (lvl < 3 && save.coins >= price) {
+            save.coins -= price;
+            save.upgrades[u.key] = lvl + 1;
+            persistSave();
+            AudioEngine.playPassengerChime();
+            renderGarage();
+          }
+        });
+        upgWrap.appendChild(row);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. MISSION LIFECYCLE & MENU WIRING
+    // -------------------------------------------------------------------------
+    function startMission(mapSpec) {
+      AudioEngine.resume();
+      gameState.map = mapSpec;
+      gameState.mode = 'playing';
+      gameState.x = 3.2;
+      gameState.z = -12;
+      gameState.heading = 0;
+      gameState.speed = 0;
+      gameState.steerAngle = 0;
+      gameState.reverse = false;
+      gameState.handbrake = false;
+      gameState.fuel = 100;
+      gameState.health = 100;
+      gameState.passengers = 0;
+      gameState.currentStopIdx = 0;
+      gameState.stopsCompleted = 0;
+      gameState.timeRemaining = mapSpec.timeLimit;
+      gameState.accidents = 0;
+      gameState.signalViolations = 0;
+      gameState.boardingTimer = 0;
+
+      buildEnvironment(mapSpec);
+      spawnPlayerBus();
+      applyAtmosphere();
+
+      document.getElementById('hud-route-name').textContent = mapSpec.name;
+      document.getElementById('hud-gear').textContent = 'D';
+      showScreen('hud');
+      showToast(`Mission Started: ${mapSpec.name}`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('hud-toast');
+      document.getElementById('hud-toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      gameState.toastTimer = 2.6;
+    }
+
+    function endMission(success, reason) {
+      gameState.mode = 'gameover';
+      AudioEngine.updateEngine(0, false);
+
+      const modal = document.getElementById('modal-result');
+      const title = document.getElementById('result-title');
+      const sub = document.getElementById('result-subtitle');
+      const icon = document.getElementById('result-icon');
+      const breakdown = document.getElementById('result-breakdown');
+
+      if (success) {
+        const cleanBonus = gameState.accidents === 0 ? 100 : 0;
+        const signalBonus = gameState.signalViolations === 0 ? 60 : 0;
+        const totalReward = gameState.map.reward + cleanBonus + signalBonus;
+        save.coins += totalReward;
+        save.missionsCompleted += 1;
+        persistSave();
+        AudioEngine.playPassengerChime();
+
+        icon.textContent = 'emoji_events';
+        icon.className = 'material-symbols-outlined text-3xl text-dark-tertiary';
+        title.textContent = 'Mission Complete!';
+        sub.textContent = reason;
+        breakdown.innerHTML = `
+          <div class="flex justify-between font-mono text-mono-sm"><span>Route Reward</span><span class="text-dark-secondary">+${gameState.map.reward} Coins</span></div>
+          <div class="flex justify-between font-mono text-mono-sm"><span>Clean Driving Bonus</span><span class="text-dark-tertiary">+${cleanBonus} Coins</span></div>
+          <div class="flex justify-between font-mono text-mono-sm"><span>Traffic Signal Bonus</span><span class="text-dark-tertiary">+${signalBonus} Coins</span></div>
+          <div class="flex justify-between font-headline text-headline-md pt-1 border-t border-dark-outline-variant"><span>Total Earned</span><span class="text-dark-secondary">+${totalReward} Coins</span></div>
+        `;
+      } else {
+        icon.textContent = 'warning';
+        icon.className = 'material-symbols-outlined text-3xl text-dark-error';
+        title.textContent = 'Game Over';
+        sub.textContent = reason;
+        breakdown.innerHTML = `
+          <div class="flex justify-between font-mono text-mono-sm"><span>Stops Completed</span><span>${gameState.stopsCompleted} / ${busStops.length}</span></div>
+          <div class="flex justify-between font-mono text-mono-sm"><span>Accidents</span><span class="text-dark-error">${gameState.accidents}</span></div>
+        `;
+      }
+
+      if (typeof modal.showModal === 'function') modal.showModal();
+    }
+
+    // Menu Buttons
+    document.getElementById('btn-play-game').addEventListener('click', () => {
+      AudioEngine.resume();
+      renderRoutes();
+      showScreen('routes');
+    });
+    document.getElementById('btn-select-bus').addEventListener('click', () => {
+      AudioEngine.resume();
+      renderBusFleet();
+      showScreen('buses');
+    });
+    document.getElementById('btn-garage').addEventListener('click', () => {
+      AudioEngine.resume();
+      gameState.mode = 'garage';
+      renderGarage();
+      showScreen('garage');
+    });
+    document.getElementById('btn-back-from-routes').addEventListener('click', () => showScreen('menu'));
+    document.getElementById('btn-back-from-buses').addEventListener('click', () => showScreen('menu'));
+    document.getElementById('btn-back-from-garage').addEventListener('click', () => {
+      gameState.mode = 'menu';
+      showScreen('menu');
+    });
+
+    // Sound Toggle
+    function toggleMasterSound() {
+      AudioEngine.resume();
+      const next = !(save.settings.sfx || save.settings.bgm);
+      save.settings.sfx = next;
+      save.settings.bgm = next;
+      persistSave();
+      updateSoundIcons();
+    }
+    function updateSoundIcons() {
+      const on = save.settings.sfx || save.settings.bgm;
+      const iconName = on ? 'volume_up' : 'volume_off';
+      document.getElementById('icon-sound-menu').textContent = iconName;
+      document.getElementById('icon-sound-hud').textContent = iconName;
+      document.getElementById('set-sfx-toggle').textContent = save.settings.sfx ? 'ON' : 'OFF';
+      document.getElementById('set-bgm-toggle').textContent = save.settings.bgm ? 'ON' : 'OFF';
+    }
+    document.getElementById('btn-sound-toggle-menu').addEventListener('click', toggleMasterSound);
+    document.getElementById('btn-hud-sound').addEventListener('click', toggleMasterSound);
+
+    // Settings Modal
+    const modalSettings = document.getElementById('modal-settings');
+    document.getElementById('btn-settings').addEventListener('click', () => {
+      document.getElementById('set-weather').value = save.settings.weather;
+      document.getElementById('set-time').value = save.settings.time;
+      updateSoundIcons();
+      modalSettings.showModal();
+    });
+    document.getElementById('set-sfx-toggle').addEventListener('click', () => {
+      save.settings.sfx = !save.settings.sfx;
+      updateSoundIcons();
+    });
+    document.getElementById('set-bgm-toggle').addEventListener('click', () => {
+      save.settings.bgm = !save.settings.bgm;
+      updateSoundIcons();
+    });
+    document.getElementById('btn-close-settings').addEventListener('click', () => modalSettings.close());
+    document.getElementById('btn-save-settings').addEventListener('click', () => {
+      save.settings.weather = document.getElementById('set-weather').value;
+      save.settings.time = document.getElementById('set-time').value;
+      persistSave();
+      applyAtmosphere();
+      modalSettings.close();
+    });
+
+    // Pause & Result Modals
+    const modalPause = document.getElementById('modal-pause');
+    const modalResult = document.getElementById('modal-result');
+    document.getElementById('btn-hud-pause').addEventListener('click', () => {
+      gameState.mode = 'paused';
+      AudioEngine.updateEngine(0, false);
+      modalPause.showModal();
+    });
+    document.getElementById('btn-resume-game').addEventListener('click', () => {
+      modalPause.close();
+      gameState.mode = 'playing';
+    });
+    document.getElementById('btn-restart-from-pause').addEventListener('click', () => {
+      modalPause.close();
+      startMission(gameState.map);
+    });
+    document.getElementById('btn-quit-to-menu').addEventListener('click', () => {
+      modalPause.close();
+      gameState.mode = 'menu';
+      AudioEngine.updateEngine(0, false);
+      showScreen('menu');
+    });
+    document.getElementById('btn-result-menu').addEventListener('click', () => {
+      modalResult.close();
+      gameState.mode = 'menu';
+      showScreen('menu');
+    });
+    document.getElementById('btn-result-retry').addEventListener('click', () => {
+      modalResult.close();
+      startMission(gameState.map);
+    });
+
+    // -------------------------------------------------------------------------
+    // 8. ATMOSPHERE, DAY/NIGHT CYCLE & WEATHER
+    // -------------------------------------------------------------------------
+    function applyAtmosphere() {
+      const w = save.settings.weather;
+      rainSystem.visible = w === 'rain';
+      const fogDensity = w === 'fog' ? 0.018 : w === 'rain' ? 0.008 : 0.0038;
+      scene.fog.density = fogDensity;
+    }
+
+    function updateDayNight(dt) {
+      let t = gameState.dayTime;
+      if (gameState.map.defaultNight || save.settings.time === 'night') {
+        t = 0.92;
+      } else if (save.settings.time === 'day') {
+        t = 0.25;
+      } else if (save.settings.time === 'sunset') {
+        t = 0.55;
+      } else {
+        gameState.dayTime = (gameState.dayTime + dt * 0.006) % 1;
+        t = gameState.dayTime;
+      }
+
+      const isNight = t > 0.65 || t < 0.1;
+      const skyColor = isNight ? new THREE.Color(0x070b22) : t > 0.48 ? new THREE.Color(0xf97316) : new THREE.Color(gameState.map.skyDay || 0x60a5fa);
+      scene.background.lerp(skyColor, 0.05);
+      scene.fog.color.copy(scene.background);
+      hemiLight.intensity = isNight ? 0.35 : 0.9;
+      dirLight.intensity = isNight ? 0.25 : 1.15;
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. MINIMAP RENDERER
+    // -------------------------------------------------------------------------
+    const minimapCanvas = document.getElementById('minimap-canvas');
+    const mmCtx = minimapCanvas.getContext('2d');
+
+    function drawMinimap() {
+      const w = minimapCanvas.width;
+      const h = minimapCanvas.height;
+      mmCtx.fillStyle = '#08092F';
+      mmCtx.fillRect(0, 0, w, h);
+
+      // Map world (-30..250, -250..30) -> canvas (0..136)
+      const toMM = (wx, wz) => ({
+        x: ((wx + 30) / 280) * w,
+        y: ((wz + 250) / 280) * h
+      });
+
+      // Road loop
+      mmCtx.strokeStyle = '#475569';
+      mmCtx.lineWidth = 6;
+      mmCtx.beginPath();
+      const p0 = toMM(0, 0), p1 = toMM(0, -220), p2 = toMM(220, -220), p3 = toMM(220, 0);
+      mmCtx.moveTo(p0.x, p0.y);
+      mmCtx.lineTo(p1.x, p1.y);
+      mmCtx.lineTo(p2.x, p2.y);
+      mmCtx.lineTo(p3.x, p3.y);
+      mmCtx.closePath();
+      mmCtx.stroke();
+
+      // Bus stops
+      busStops.forEach((s, idx) => {
+        const sp = toMM(s.x, s.z);
+        mmCtx.fillStyle = s.completed ? '#64748b' : idx === gameState.currentStopIdx ? '#10b981' : '#fbbf24';
+        mmCtx.beginPath();
+        mmCtx.arc(sp.x, sp.y, idx === gameState.currentStopIdx ? 5 : 3.5, 0, Math.PI * 2);
+        mmCtx.fill();
+      });
+
+      // Player Bus
+      const bp = toMM(gameState.x, gameState.z);
+      mmCtx.save();
+      mmCtx.translate(bp.x, bp.y);
+      mmCtx.rotate(-gameState.heading);
+      mmCtx.fillStyle = '#94AAFF';
+      mmCtx.fillRect(-3.5, -5.5, 7, 11);
+      mmCtx.restore();
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. MAIN SIMULATION LOOP
+    // -------------------------------------------------------------------------
+    let lastTime = performance.now();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      updateDayNight(dt);
+
+      // Animate rain
+      if (rainSystem.visible) {
+        const pos = rainSystem.geometry.attributes.position.array;
+        for (let i = 0; i < rainCount; i++) {
+          pos[i * 3 + 1] -= 28 * dt;
+          if (pos[i * 3 + 1] < 0) pos[i * 3 + 1] = 40;
+        }
+        rainSystem.geometry.attributes.position.needsUpdate = true;
+        rainSystem.position.set(gameState.x, 0, gameState.z);
+      }
+
+      if (gameState.mode === 'menu' || gameState.mode === 'garage') {
+        // Showcase orbit camera around parked bus
+        const angle = now * 0.00035;
+        const dist = gameState.mode === 'garage' ? 11.5 : 13.5;
+        if (playerBus) {
+          camera.position.set(
+            playerBus.position.x + Math.sin(angle) * dist,
+            4.2,
+            playerBus.position.z + Math.cos(angle) * dist
+          );
+          camera.lookAt(playerBus.position.x, 1.6, playerBus.position.z);
+        }
+      } else if (gameState.mode === 'playing') {
+        updateGameplay(dt, now);
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    function updateGameplay(dt, now) {
+      const bus = gameState.busSpec;
+      const engineBoost = 1 + (save.upgrades.engine || 0) * 0.1;
+      const brakeBoost = 1 + (save.upgrades.brakes || 0) * 0.12;
+      const fuelEco = 1 - (save.upgrades.fuel || 0) * 0.15;
+
+      const gasPressed = keys['KeyW'] || keys['ArrowUp'] || touchState.gas;
+      const brakePressed = keys['KeyS'] || keys['ArrowDown'] || touchState.brake;
+      const leftPressed = keys['KeyA'] || keys['ArrowLeft'] || touchState.left;
+      const rightPressed = keys['KeyD'] || keys['ArrowRight'] || touchState.right;
+
+      const maxSpeedMs = (bus.maxSpeed * engineBoost) / 3.6;
+
+      // Acceleration & Braking
+      if (gameState.handbrake) {
+        gameState.speed *= Math.max(0, 1 - 6 * dt);
+      } else {
+        if (gasPressed) {
+          const dir = gameState.reverse ? -1 : 1;
+          gameState.speed += dir * bus.accel * engineBoost * 0.55 * dt;
+          gameState.fuel = Math.max(0, gameState.fuel - 0.55 * fuelEco * dt);
+        } else if (brakePressed) {
+          if (Math.abs(gameState.speed) > 0.3) {
+            gameState.speed -= Math.sign(gameState.speed) * bus.brakePower * brakeBoost * 0.65 * dt;
+          } else {
+            gameState.speed = 0;
+          }
+        } else {
+          // Natural rolling drag
+          gameState.speed *= Math.max(0, 1 - 1.15 * dt);
+        }
+      }
+
+      gameState.speed = Math.max(-maxSpeedMs * 0.35, Math.min(maxSpeedMs, gameState.speed));
+
+      // Brake lights glow
+      if (playerBus && playerBus.userData.brakeMat) {
+        playerBus.userData.brakeMat.color.setHex(brakePressed || gameState.handbrake ? 0xff1e1e : 0x7f1d1d);
+      }
+
+      // Steering
+      const targetSteer = (leftPressed ? 1 : 0) - (rightPressed ? 1 : 0);
+      gameState.steerAngle += (targetSteer * 0.55 - gameState.steerAngle) * 10 * dt;
+      if (Math.abs(gameState.speed) > 0.2) {
+        const turnFactor = (gameState.speed / 12) * bus.handling * 0.65;
+        gameState.heading += gameState.steerAngle * turnFactor * dt;
+      }
+
+      // Position update
+      const prevX = gameState.x;
+      const prevZ = gameState.z;
+      gameState.x -= Math.sin(gameState.heading) * gameState.speed * dt;
+      gameState.z -= Math.cos(gameState.heading) * gameState.speed * dt;
+
+      // World bounds
+      if (gameState.x < -30 || gameState.x > 250 || gameState.z > 30 || gameState.z < -250) {
+        gameState.x = prevX;
+        gameState.z = prevZ;
+        gameState.speed *= -0.3;
+      }
+
+      // Building collision detection
+      for (let i = 0; i < colliders.length; i++) {
+        const c = colliders[i];
+        if (Math.abs(gameState.x - c.x) < c.hw + 1.5 && Math.abs(gameState.z - c.z) < c.hd + 1.5) {
+          gameState.x = prevX;
+          gameState.z = prevZ;
+          if (Math.abs(gameState.speed) > 3) {
+            gameState.health = Math.max(0, gameState.health - 12);
+            gameState.accidents += 1;
+            AudioEngine.playCrash();
+            showToast('Collision! Watch out for buildings.');
+          }
+          gameState.speed *= -0.25;
+          break;
+        }
+      }
+
+      // Apply to 3D Bus
+      playerBus.position.set(gameState.x, 0, gameState.z);
+      playerBus.rotation.y = gameState.heading;
+      playerBus.userData.wheels.forEach(w => {
+        w.pivot.children[0].rotation.x -= gameState.speed * dt * 1.4;
+        if (w.isFront) w.pivot.rotation.y = gameState.steerAngle * 0.65;
+      });
+
+      // Audio Engine pitch
+      AudioEngine.updateEngine(gameState.speed / maxSpeedMs, true);
+
+      // Update Directional Shadow Light around bus
+      dirLight.position.set(gameState.x + 40, 70, gameState.z + 30);
+      dirLight.target.position.set(gameState.x, 0, gameState.z);
+
+      // Camera Follow
+      const sinH = Math.sin(gameState.heading);
+      const cosH = Math.cos(gameState.heading);
+      if (gameState.cameraMode === 0) {
+        camera.position.lerp(new THREE.Vector3(gameState.x + sinH * 14, 5.8, gameState.z + cosH * 14), 8 * dt);
+        camera.lookAt(gameState.x - sinH * 6, 1.8, gameState.z - cosH * 6);
+      } else if (gameState.cameraMode === 1) {
+        camera.position.lerp(new THREE.Vector3(gameState.x + sinH * 9.5, 4.0, gameState.z + cosH * 9.5), 10 * dt);
+        camera.lookAt(gameState.x - sinH * 8, 1.6, gameState.z - cosH * 8);
+      } else if (gameState.cameraMode === 2) {
+        camera.position.set(gameState.x - sinH * 3.8, 2.35, gameState.z - cosH * 3.8);
+        camera.lookAt(gameState.x - sinH * 24, 1.9, gameState.z - cosH * 24);
+      } else {
+        const oa = now * 0.0005;
+        camera.position.set(gameState.x + Math.sin(oa) * 16, 8.5, gameState.z + Math.cos(oa) * 16);
+        camera.lookAt(gameState.x, 1.5, gameState.z);
+      }
+
+      // AI Traffic Update & Collision
+      aiVehicles.forEach(v => {
+        const s = v.speed * dt;
+        if (v.leg === 0) { v.mesh.position.z -= s; if (v.mesh.position.z < -220) v.mesh.position.z = 0; }
+        else if (v.leg === 1) { v.mesh.position.x += s; if (v.mesh.position.x > 220) v.mesh.position.x = 0; }
+        else if (v.leg === 2) { v.mesh.position.z += s; if (v.mesh.position.z > 0) v.mesh.position.z = -220; }
+        else { v.mesh.position.x -= s; if (v.mesh.position.x < 0) v.mesh.position.x = 220; }
+
+        const dist = Math.hypot(gameState.x - v.mesh.position.x, gameState.z - v.mesh.position.z);
+        if (dist < 3.4) {
+          if (Math.abs(gameState.speed) > 2.5) {
+            gameState.health = Math.max(0, gameState.health - 15);
+            gameState.accidents += 1;
+            AudioEngine.playCrash();
+            showToast('Traffic Collision! -15% Integrity');
+          }
+          gameState.speed *= -0.3;
+        }
+      });
+
+      // Pedestrians Update
+      pedestrians.forEach(p => {
+        p.mesh.position.z += p.dir * 1.4 * dt;
+        if (Math.abs(p.mesh.position.z - p.baseZ) > 12) p.dir *= -1;
+      });
+
+      // Traffic Lights Cycle & Red Light Check
+      trafficLights.forEach(tl => {
+        tl.timer += dt;
+        if (tl.timer > 8) {
+          tl.timer = 0;
+          tl.state = tl.state === 'green' ? 'red' : 'green';
+          tl.bulb.material.color.setHex(tl.state === 'green' ? 0x22c55e : 0xef4444);
+          tl.penalized = false;
+        }
+        const dtl = Math.hypot(gameState.x - tl.x, gameState.z - tl.z);
+        if (dtl < 8 && tl.state === 'red' && Math.abs(gameState.speed) > 4 && !tl.penalized) {
+          tl.penalized = true;
+          gameState.signalViolations += 1;
+          save.coins = Math.max(0, save.coins - 25);
+          persistSave();
+          showToast('Red Light Violation! -25 Coins');
+        }
+      });
+
+      // Passenger Pickup & Drop-off at Active Bus Stop
+      const activeStop = busStops[gameState.currentStopIdx];
+      let distToStop = 0;
+      if (activeStop) {
+        distToStop = Math.hypot(gameState.x - activeStop.x, gameState.z - activeStop.z);
+        activeStop.ring.rotation.z += dt * 1.5;
+
+        if (distToStop < 5.5 && Math.abs(gameState.speed) < 2.2) {
+          gameState.boardingTimer += dt;
+          document.getElementById('hud-mission-status').textContent = `Boarding at ${activeStop.label}...`;
+          if (gameState.boardingTimer >= 1.2) {
+            activeStop.completed = true;
+            activeStop.ring.material.color.setHex(0x64748b);
+            activeStop.paxGroup.visible = false;
+            gameState.stopsCompleted += 1;
+            gameState.currentStopIdx += 1;
+            gameState.boardingTimer = 0;
+            gameState.passengers = Math.min(bus.capacity, gameState.passengers + 9);
+            gameState.fuel = Math.min(100, gameState.fuel + 15);
+            AudioEngine.playPassengerChime();
+
+            if (gameState.stopsCompleted >= busStops.length) {
+              endMission(true, `Completed all ${busStops.length} stops on ${gameState.map.name}!`);
+              return;
+            } else {
+              showToast(`Stop Complete! Next: ${busStops[gameState.currentStopIdx].label}`);
+            }
+          }
+        } else {
+          gameState.boardingTimer = 0;
+          document.getElementById('hud-mission-status').textContent = `Drive to ${activeStop.label}`;
+        }
+      }
+
+      // Timer & Fail Conditions
+      gameState.timeRemaining = Math.max(0, gameState.timeRemaining - dt);
+      if (gameState.health <= 0) {
+        endMission(false, 'Your bus sustained too much damage.');
+        return;
+      }
+      if (gameState.fuel <= 0) {
+        endMission(false, 'Your bus ran out of fuel before reaching the terminal.');
+        return;
+      }
+      if (gameState.timeRemaining <= 0) {
+        endMission(false, 'Time expired before completing all route stops.');
+        return;
+      }
+
+      // Toast fade
+      if (gameState.toastTimer > 0) {
+        gameState.toastTimer -= dt;
+        if (gameState.toastTimer <= 0) {
+          document.getElementById('hud-toast').classList.add('hidden');
+        }
+      }
+
+      // Update HUD Telemetry
+      const kmh = Math.round(Math.abs(gameState.speed) * 3.6);
+      document.getElementById('hud-speed').textContent = kmh;
+      document.getElementById('hud-passengers').textContent = `${gameState.passengers}/${bus.capacity}`;
+      document.getElementById('hud-fuel').textContent = `${Math.ceil(gameState.fuel)}%`;
+      document.getElementById('hud-health').textContent = `${Math.ceil(gameState.health)}%`;
+      document.getElementById('hud-stops-count').textContent = `Stops: ${gameState.stopsCompleted}/${busStops.length}`;
+      document.getElementById('hud-distance-left').textContent = `${Math.round(distToStop)}m`;
+      document.getElementById('hud-progress-bar').style.width = `${(gameState.stopsCompleted / busStops.length) * 100}%`;
+
+      const mins = Math.floor(gameState.timeRemaining / 60);
+      const secs = Math.floor(gameState.timeRemaining % 60);
+      document.getElementById('hud-timer').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      drawMinimap();
+    }
+
+    // Resize Handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Boot Showcase Scene
+    syncCoinDisplays();
+    updateSoundIcons();
+    buildEnvironment(MAPS_CATALOG[0]);
+    spawnPlayerBus();
+    applyAtmosphere();
+    requestAnimationFrame(animate);
+  })();
+  </script>
+
+
+</body></html>

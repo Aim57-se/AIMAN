@@ -1,0 +1,6 @@
+{
+  "name": "Ultimate Bus Simulator 3D",
+  "description": "Playable 3D Bus Driving Simulator with 5 buses, 6 missions, realistic physics, dynamic traffic, weather, day/night cycle, and garage upgrades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
